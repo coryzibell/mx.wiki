@@ -1,6 +1,8 @@
-# mx -- The Tsunderground CLI
+# mx
 
-**mx** is a Rust command-line tool for memory, workflow, and identity operations. It provides encoded git commits, a SurrealDB-backed knowledge system, session archival, GitHub synchronization, emotional state tensors, and environment diagnostics.
+A Swiss army knife for Claude Code and multi-agent toolkits.
+
+**mx** is a Rust CLI providing encoded git operations, a SurrealDB-backed knowledge graph, session archival, GitHub sync, and emotional state tensors. Designed for use with Claude Code, but works with any multi-agent workflow that needs persistent memory, encoded commits, or session management.
 
 **Version:** 0.1.89
 
