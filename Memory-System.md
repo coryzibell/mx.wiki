@@ -27,20 +27,24 @@ The mx memory system is a SurrealDB-backed knowledge base for storing, searching
 
 ## Categories
 
-Every memory entry belongs to a category. The valid category names are:
+Every memory entry belongs to a category. Categories are **customizable per-deployment** -- each mx instance can define its own set via `mx memory categories add` and `mx memory categories remove`.
+
+The schema seeds 8 default categories on first initialization:
 
 | Category | Purpose |
 |----------|---------|
-| `recipe` | Reusable patterns |
-| `method` | Techniques and approaches |
-| `discovery` | Learnings and insights |
-| `pipe-dream` | Pitfalls and things that went wrong |
-| `decree` | Decisions and rulings |
-| `ingredient` | Reference material |
-| `shift` | Session logs |
-| `conveyor` | Active threads and ongoing work |
+| `pattern` | Reusable patterns |
+| `technique` | Techniques and approaches |
+| `insight` | Learnings and insights |
+| `gotcha` | Pitfalls and things that went wrong |
+| `decision` | Decisions and rulings |
+| `reference` | Reference material |
+| `session` | Session logs |
+| `bloom` | Active threads and ongoing work |
 
-Categories are validated against the database. Use `mx memory categories list` to see all categories in your instance.
+Deployments may replace these defaults entirely. For example, one deployment uses `recipe`, `method`, `discovery`, `pipe-dream`, `decree`, `ingredient`, `shift`, and `conveyor` instead.
+
+**Always run `mx memory categories list` to see the categories available in your connected instance.** Category names are validated against the database -- using a category that does not exist in your instance will produce an error.
 
 ---
 
@@ -89,24 +93,24 @@ If `--source-agent` is not provided, `MX_CURRENT_AGENT` is used as a fallback. A
 #### Examples
 
 ```bash
-# Add a recipe
+# Add a pattern
 mx memory add \
-  --category recipe \
+  --category pattern \
   --title "SurrealDB batch upsert pattern" \
   --content "Use INSERT ... ON DUPLICATE KEY UPDATE for idempotent batch writes." \
   --tags "surrealdb,patterns,database" \
   --source-agent inkwell
 
-# Add a discovery from a file
+# Add an insight from a file
 mx memory add \
-  --category discovery \
+  --category insight \
   --title "fastembed model loading is slow on first call" \
   -f /tmp/findings.md \
   --tags "performance,embeddings"
 
-# Add a private pipe-dream
+# Add a private gotcha
 mx memory add \
-  --category pipe-dream \
+  --category gotcha \
   --title "Do not trust default timeout on network SurrealDB" \
   --content "Network mode with default timeout causes silent drops under load." \
   --private
@@ -220,7 +224,7 @@ mx memory update kn-a1b2c3 --find "foo" --replace "bar" --replace-all
 mx memory update kn-a1b2c3 --add-tag "verified"
 
 # Change category
-mx memory update kn-a1b2c3 --category method
+mx memory update kn-a1b2c3 --category technique
 ```
 
 ---
@@ -331,7 +335,7 @@ mx memory search "surrealdb migration"
 mx memory search "how to handle authentication" --semantic
 
 # Keyword search filtered to a category
-mx memory search "timeout" -c recipe
+mx memory search "timeout" -c pattern
 
 # Search with minimum resonance
 mx memory search "deployment" --min-resonance 5
@@ -357,14 +361,14 @@ Uses [EntryFilter flags](#shared-entryfilter-flags) exclusively. If no `--catego
 # List all entries
 mx memory list
 
-# List recipes only
-mx memory list -c recipe
+# List patterns only
+mx memory list -c pattern
 
 # List entries with wake phrases, as JSON
 mx memory list --has-wake-phrase --json
 
-# List entries missing anchors in the discovery category
-mx memory list -c discovery --missing-anchors
+# List entries missing anchors in the insight category
+mx memory list -c insight --missing-anchors
 
 # List your private entries
 mx memory list --mine
@@ -765,10 +769,10 @@ When creating an entry:
 
 ```bash
 # Mark as private (shorthand)
-mx memory add --category recipe --title "..." --content "..." --private
+mx memory add --category pattern --title "..." --content "..." --private
 
 # Explicit visibility
-mx memory add --category recipe --title "..." --content "..." --visibility private
+mx memory add --category pattern --title "..." --content "..." --visibility private
 ```
 
 When updating an entry:
@@ -823,14 +827,14 @@ The following flags are available on both `mx memory search` and `mx memory list
 #### Filter Examples
 
 ```bash
-# High-resonance recipes
-mx memory list -c recipe --min-resonance 7
+# High-resonance patterns
+mx memory list -c pattern --min-resonance 7
 
-# Entries missing wake phrases in method category
-mx memory list -c method --missing-wake-phrase
+# Entries missing wake phrases in technique category
+mx memory list -c technique --missing-wake-phrase
 
-# Search discoveries tagged with "surrealdb"
-mx memory search "migration" -c discovery --tags surrealdb
+# Search insights tagged with "surrealdb"
+mx memory search "migration" -c insight --tags surrealdb
 
 # All entries with anchors, as JSON
 mx memory list --has-anchors --json
